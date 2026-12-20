@@ -1,0 +1,7 @@
+{
+  "name": "colourbeats-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enquiry form mailer for the Colour Beats website (Azure Static Web Apps managed function)",
+  "engines": { "node": ">=20" }
+}
