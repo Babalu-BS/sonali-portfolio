@@ -210,7 +210,7 @@ footer{border-top:1px solid #222;padding:28px max(5vw,20px);font-size:14px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.svc summary span{transition:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#f.crew .ev-only{display:none}
+#f.is-crew .ev-only{display:none}
 #f .kind{display:flex;gap:18px;flex-wrap:wrap}
 #out.ok{border-color:#2f9e6a}#out.err{border-color:var(--acc)}
 </style>
@@ -524,7 +524,7 @@ document.getElementById('crowd').innerHTML=c;
 const f=document.getElementById('f'),out=document.getElementById('out'),cp=document.getElementById('cp');
 const sb=document.getElementById('sb'),svl=f.querySelector('.sv-l');
 const kind=()=>f.querySelector('input[name=kind]:checked').value;
-f.addEventListener('change',e=>{if(e.target.name==='kind'){const c=kind()==='Join the crew';f.classList.toggle('crew',c);svl.textContent=c?'My skills':'Services needed'}});
+f.addEventListener('change',e=>{if(e.target.name==='kind'){const c=kind()==='Join the crew';f.classList.toggle('is-crew',c);svl.textContent=c?'My skills':'Services needed'}});
 const draft=d=>`Hi Colour Beats team,\n\nThis is ${d.name}${d.company?` from ${d.company}`:''}. `+(d.kind==='Join the crew'?`I would like to join your crew.${d.services?` My skills: ${d.services}.`:''}`:`We are planning a ${d.type.toLowerCase()}${d.date?` on ${d.date}`:''}${d.guests?` for about ${d.guests} guests`:''}.${d.services?` We would like: ${d.services}.`:''}`)+`${d.message?`\n\n${d.message}`:''}\n\n${d.email}${d.phone?` · ${d.phone}`:''}`;
 f.addEventListener('submit',async e=>{e.preventDefault();
 const v=id=>document.getElementById(id).value.trim(),crew=kind()==='Join the crew';
