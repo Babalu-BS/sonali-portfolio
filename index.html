@@ -153,6 +153,8 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 @media(max-width:620px){.og{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.og figure{flex:0 0 72%;scroll-snap-align:start}}
 .clip{margin:40px 0 0;max-width:760px}
 .clip video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;display:block;background:#111}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;margin:0 0 36px}
+.films .clip{margin:0;max-width:none}
 .clip.reel{max-width:none;margin:0}
 .clip.tall{max-width:300px}
 .clip.tall video{aspect-ratio:9/16}
@@ -290,6 +292,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="gallery" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>From the <em>events</em></h2><p class="lead" style="margin:0">Real moments from events Sonali and the crew have delivered. Tap any photo to see it full size.</p></div>
+<div class="films" id="films">
+<figure class="clip"><video controls playsinline preload="none" poster="assets/images/diwali-global-village-poster.jpg" aria-label="Diwali at Global Village event film"><source src="assets/video/diwali-global-village.mp4" type="video/mp4"></video><figcaption>Film: Diwali at Global Village.</figcaption></figure>
+</div>
 <div class="filters" id="gfl" role="group" aria-label="Filter photos by event"></div>
 <div class="gal" id="gal"></div>
 </div></section>
@@ -310,7 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="head"><h2>Hands-on <em>workshops</em></h2><p class="lead" style="margin:0">Creative and wellness sessions for schools, camps, malls, corporate teams and communities. Every guest makes, moves or takes something home.</p></div>
 <div class="crew" id="wsr"></div>
 <div class="ws-cta"><a class="btn a" href="#contact" data-type="Workshop">Book a workshop</a><span class="soft">Run at your venue, for kids, families or teams.</span></div>
-<figure class="clip"><video controls muted playsinline preload="none" poster="assets/images/art-showcase-poster.jpg" aria-label="Art showcase film: Sonali's hand-painted Krishna canvas with lotus details"><source src="assets/video/art-showcase.mp4" type="video/mp4"></video><figcaption>Art showcase: Sonali's hand-painted canvas work.</figcaption></figure>
+<figure class="clip"><video controls muted playsinline preload="none" poster="assets/images/art-showcase-poster.jpg" aria-label="Art showcase film: Sonali's hand-painted Krishna canvas with lotus details"><source src="assets/video/art-showcase-v2.mp4" type="video/mp4"></video><figcaption>Art showcase: Sonali's hand-painted canvas work.</figcaption></figure>
 </div></section>
 
 <section class="band" id="formats" style="background:var(--tint)"><div class="wrap">
