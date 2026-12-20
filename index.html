@@ -156,6 +156,21 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .clip.tall{max-width:300px}
 .clip.tall video{aspect-ratio:9/16}
 .clip figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.gal{columns:4 240px;column-gap:14px;margin-top:8px}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;border-radius:6px;overflow:hidden}
+.gal img{width:100%;height:auto;display:block;background:var(--tint);transition:transform .3s}
+.gal button:hover img{transform:scale(1.03)}
+.gal button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+#lb::backdrop{background:rgba(8,7,9,.92)}
+#lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;box-sizing:border-box}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:4px}
+#lb figcaption{color:#e8e4e8;font-size:15px;margin-top:12px;text-align:center;max-width:70ch}
+#lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+.lbx{top:12px;right:12px}.lbp{left:12px;top:50%;transform:translateY(-50%)}.lbnx{right:12px;top:50%;transform:translateY(-50%)}
+.case .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case .see{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--acc2);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.me{max-width:420px}}
 /* season */
 .cal{display:grid;gap:8px}
@@ -203,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <nav aria-label="Main"><div class="wrap">
 <a class="logo" href="#top">Colour <em>Beats</em></a>
-<div class="links"><a href="#work">Events</a><a href="#workshops">Workshops</a><a href="#services">Services</a><a href="#crew">Crew</a><a href="#formats">Formats</a><a href="#about">About</a></div>
+<div class="links"><a href="#work">Events</a><a href="#gallery">Gallery</a><a href="#workshops">Workshops</a><a href="#services">Services</a><a href="#crew">Crew</a><a href="#formats">Formats</a><a href="#about">About</a></div>
 <a class="btn a" href="#contact">Let's talk</a>
 </div></nav>
 
@@ -267,6 +282,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="grid" id="cases"></div>
 </div></section>
 
+<section class="band" id="gallery" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>From the <em>events</em></h2><p class="lead" style="margin:0">Real moments from events Sonali and the crew have delivered. Tap any photo to see it full size.</p></div>
+<div class="filters" id="gfl" role="group" aria-label="Filter photos by event"></div>
+<div class="gal" id="gal"></div>
+</div></section>
+<dialog id="lb" aria-label="Photo viewer"><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="lbx" id="lbx" aria-label="Close">&times;</button><button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">&#8249;</button><button type="button" class="lbn lbnx" id="lbn" aria-label="Next photo">&#8250;</button></dialog>
+
 <section class="band dark" id="services" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>What we <em>do</em></h2><p class="lead" style="margin:0">Eleven capabilities under one roof. Book one, or the whole crew.</p></div>
 <div class="svc" id="svcs"></div>
@@ -282,7 +304,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="head"><h2>Hands-on <em>workshops</em></h2><p class="lead" style="margin:0">Creative and wellness sessions for schools, camps, malls, corporate teams and communities. Every guest makes, moves or takes something home.</p></div>
 <div class="crew" id="wsr"></div>
 <div class="ws-cta"><a class="btn a" href="#contact" data-type="Workshop">Book a workshop</a><span class="soft">Run at your venue, for kids, families or teams.</span></div>
-<figure class="clip"><video controls muted playsinline preload="none" poster="assets/images/painting-line-work-poster.jpg" aria-label="Close-up of Sonali painting freehand white line work on blue canvas"><source src="assets/video/painting-line-work.mp4" type="video/mp4"></video><figcaption>Sonali at work: her own freehand line painting on canvas, in progress.</figcaption></figure>
+<figure class="clip"><video controls muted playsinline preload="none" poster="assets/images/art-showcase-poster.jpg" aria-label="Art showcase film: Sonali's hand-painted Krishna canvas with lotus details"><source src="assets/video/art-showcase.mp4" type="video/mp4"></video><figcaption>Art showcase: Sonali's hand-painted canvas work.</figcaption></figure>
 </div></section>
 
 <section class="band" id="formats" style="background:var(--tint)"><div class="wrap">
@@ -323,7 +345,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <figure><picture><source srcset="assets/images/doers-summit-digital-park.webp" type="image/webp"><img src="assets/images/doers-summit-digital-park.jpg" alt="Sonali at the Dubai Digital Park water wall during Doers Summit" loading="lazy" decoding="async" width="900" height="1200"></picture><figcaption>Dubai Digital Park</figcaption></figure>
 <figure><picture><source srcset="assets/images/doers-summit-mirror.webp" type="image/webp"><img src="assets/images/doers-summit-mirror.jpg" alt="Sonali reflected in a Doers Summit Move Fast, Do Things mirror sign" loading="lazy" decoding="async" width="675" height="1200"></picture><figcaption>Move Fast, Do Things</figcaption></figure>
 </div>
-<figure class="clip tall"><video controls muted playsinline preload="none" poster="assets/images/doers-summit-panel-poster.jpg" aria-label="Panel session on the Doers Summit main stage, filmed from the audience"><source src="assets/video/doers-summit-panel.mp4" type="video/mp4"></video><figcaption>In the audience for a panel session on the main stage.</figcaption></figure>
 </div>
 </div></section>
 
@@ -407,14 +428,14 @@ const tones=[["#2a0f18","#e8384f"],["#101a1c","#4fb3a9"],["#1d1510","#e39b52"],[
 const frame=(k,t)=>{const[a,b]=tones[t];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${a}"/><circle cx="300" cy="80" r="160" fill="${b}" opacity=".18"/><circle cx="80" cy="260" r="120" fill="${b}" opacity=".1"/><g transform="translate(150 100) scale(1)" fill="none" stroke="${b}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${icons[k]}</g></svg>`};
 
 const cases=[
-{t:"Diwali events, Global Village",cat:"Festivals",w:"Global Village, Dubai",ro:"Face painting artist, activities team",r:"Delivered face painting for children and families as part of the Diwali activities team at Global Village, one of Dubai's busiest family destinations.",ic:"diya",big:1,tone:0},
-{t:"Winter camp programme",cat:"Kids and family",w:"14 to 31 Dec 2026",ro:"Activities lead",r:"Planning and running a daily programme of games, crafts and creative sessions for children across the full winter break.",ic:"star",big:1,tone:1},
+{t:"Diwali events, Global Village",img:"g-dgv-01",g:"dgv",cat:"Festivals",w:"Global Village, Dubai",ro:"Face painting artist, activities team",r:"Delivered face painting for children and families as part of the Diwali activities team at Global Village, one of Dubai's busiest family destinations.",ic:"diya",big:1,tone:0},
+{t:"Winter camp programme",img:"g-camp-01",g:"camp",cat:"Kids and family",w:"14 to 31 Dec 2026",ro:"Activities lead",r:"Planning and running a daily programme of games, crafts and creative sessions for children across the full winter break.",ic:"star",big:1,tone:1},
 {t:"Colour Beats crew",cat:"Corporate",w:"Corporate, family, birthdays, weddings",ro:"Founder and lead planner",r:"A freelance crew of hosts, décor artists, artists, trainers and videographers, built and led by Sonali and deployed as one team across corporate, family, birthday and wedding events.",ic:"hands",tone:3},
 {t:"Hosting and MC",cat:"Corporate",w:"Corporate and family events",ro:"Host and run-of-show",r:"Hosting live programmes, keeping schedules on time and audiences engaged from welcome to finale.",ic:"mic",tone:0},
-{t:"Bridal styling and mehndi",cat:"Weddings and celebrations",w:"Weddings and ceremonies",ro:"Outfit designer and henna artist",r:"Designing outfits for brides and families, and delivering henna, décor and video for mehndi nights and ceremonies.",ic:"dress",tone:2},
-{t:"Face painting and henna art",cat:"Kids and family",w:"Freelance · ongoing",ro:"Lead artist",r:"Booked for birthdays, festivals, mehndi nights and family events, with designs for every age delivered at speed.",ic:"henna",tone:2},
-{t:"Creative workshops",cat:"Kids and family",w:"Camps, schools and events",ro:"Workshop lead",r:"Art, craft and painting workshops where every child leaves with something they made: themed crafts, canvas and poster painting, festive make-and-take.",ic:"brush",tone:1},
-{t:"Rangoli and cultural décor",cat:"Festivals",w:"Festivals and private celebrations",ro:"Décor artist",r:"Hand-made rangoli and festive installations, from entrance pieces to full décor setups.",ic:"rangoli",tone:0},
+{t:"Bridal styling and mehndi",img:"g-decor-01",g:"decor",cat:"Weddings and celebrations",w:"Weddings and ceremonies",ro:"Outfit designer and henna artist",r:"Designing outfits for brides and families, and delivering henna, décor and video for mehndi nights and ceremonies.",ic:"dress",tone:2},
+{t:"Face painting and henna art",img:"g-fp-01",g:"fp",cat:"Kids and family",w:"Freelance · ongoing",ro:"Lead artist",r:"Booked for birthdays, festivals, mehndi nights and family events, with designs for every age delivered at speed.",ic:"henna",tone:2},
+{t:"Creative workshops",img:"g-camp-03",g:"camp",cat:"Kids and family",w:"Camps, schools and events",ro:"Workshop lead",r:"Art, craft and painting workshops where every child leaves with something they made: themed crafts, canvas and poster painting, festive make-and-take.",ic:"brush",tone:1},
+{t:"Rangoli and cultural décor",img:"g-decor-02",g:"decor",cat:"Festivals",w:"Festivals and private celebrations",ro:"Décor artist",r:"Hand-made rangoli and festive installations, from entrance pieces to full décor setups.",ic:"rangoli",tone:0},
 {t:"School camp programmes",cat:"Kids and family",w:"School holidays",ro:"Activities facilitator",r:"Holiday programmes built around art, games and themed days that keep mixed-age groups engaged.",ic:"hands",tone:4},
 {t:"Community wellness programme",cat:"Wellness",w:"Ongoing · residential community",ro:"Founder and instructor",r:"Created and run a recurring yoga, Zumba and meditation programme for residents, handling organisation, promotion and delivery.",ic:"lotus",tone:4},
 {t:"Bespoke cakes and gifting",cat:"Weddings and celebrations",w:"Own home bakery",ro:"Founder and baker",r:"Custom celebration cakes and handmade chocolates designed around each client's theme, from birthdays to festive gift boxes.",ic:"cake",tone:2},
@@ -424,7 +445,7 @@ const cases=[
 const cats=["All","Corporate","Kids and family","Festivals","Weddings and celebrations","Wellness","Content"];
 const fl=document.getElementById('filters'),cg=document.getElementById('cases');
 let cur="All";
-const draw=()=>{const list=cases.filter(c=>cur==="All"||c.cat===cur);cg.innerHTML=list.map((x,i)=>`<article class="case${cur==="All"&&x.big?' big':''}"><div class="ph">${frame(x.ic,x.tone)}</div><div class="tag"><i>${x.cat}</i><span>${x.w}</span></div><h3>${x.t}</h3><div class="role">Role: ${x.ro}</div><p>${x.r}</p></article>`).join('');
+const draw=()=>{const list=cases.filter(c=>cur==="All"||c.cat===cur);cg.innerHTML=list.map((x,i)=>`<article class="case${cur==="All"&&x.big?' big':''}"><div class="ph">${x.img?`<picture><source srcset="assets/images/${x.img}-t.webp" type="image/webp"><img src="assets/images/${x.img}-t.jpg" alt="" loading="lazy" decoding="async"></picture>`:frame(x.ic,x.tone)}</div><div class="tag"><i>${x.cat}</i><span>${x.w}</span></div><h3>${x.t}</h3><div class="role">Role: ${x.ro}</div><p>${x.r}</p>${x.g?`<button type="button" class="see" data-g="${x.g}">See photos</button>`:""}</article>`).join('');
 fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')};
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw();fl.querySelector(`[data-c="${cur}"]`)?.focus()});
 draw();
@@ -513,6 +534,25 @@ catch(err){show(`${err.message} Copy your message below and email it to events@c
 finally{sb.disabled=false;sb.textContent='Send message'}});
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy the text'}});
 }
+</script>
+<script>
+(()=>{const ev={"dgv": "Diwali at Global Village", "camp": "School and winter camp", "fp": "Face painting parties", "decor": "Diwali décor and mehndi", "star": "Stargazing night"};const P=[{"e": "dgv", "s": "g-dgv-01", "a": "Sonali at the Rangoli and Face Painting booth, Diwali at Global Village", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-02", "a": "Sonali painting a Diwali design on a guest's hand", "w": 296, "h": 640}, {"e": "dgv", "s": "g-dgv-03", "a": "The Diwali activities team in festive outfits at night, Global Village", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-04", "a": "Guests holding painted diyas and floating lotus candles in a circle", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-05", "a": "The team at the Happy Diwali sign in front of the Global Village pavilions", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-06", "a": "Families at the Diwali kids activity tables at Global Village", "w": 640, "h": 480}, {"e": "dgv", "s": "g-dgv-07", "a": "A child colouring a rangoli pattern sheet at the activity table", "w": 296, "h": 640}, {"e": "dgv", "s": "g-dgv-08", "a": "Face painting a guest under festive lights", "w": 640, "h": 296}, {"e": "dgv", "s": "g-dgv-09", "a": "Sonali at the Happy Diwali sign, Global Village", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-10", "a": "A painted hand design and a guest holding a painted diya", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-11", "a": "Close-up of a glowing diya face-paint design on a guest's hand", "w": 640, "h": 480}, {"e": "dgv", "s": "g-dgv-12", "a": "Diwali diya display shelf in front of the Global Village pavilions", "w": 480, "h": 640}, {"e": "dgv", "s": "g-dgv-13", "a": "The team gathered in front of the Global Village pavilions at sunset", "w": 640, "h": 360}, {"e": "dgv", "s": "g-dgv-14", "a": "Colourful rangoli artwork with a diya and lotus design", "w": 360, "h": 640}, {"e": "dgv", "s": "g-dgv-15", "a": "Sonali on a travel day with the kit packed", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-01", "a": "Children showing their finished art cards in the classroom", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-02", "a": "Sonali leading an art session in a school classroom", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-03", "a": "Children printing patterns on paper at long craft tables", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-04", "a": "Block-printing station with paints, stamps and finished prints", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-05", "a": "A circle of colour-wash paintings drying on a table", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-06", "a": "Spider web face paint on a young boy", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-07", "a": "Butterfly and flower face paint on a girl", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-08", "a": "Spider web arm painting", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-09", "a": "Spider web face paint, side view", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-10", "a": "UAE flag and stars face paint for National Day", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-11", "a": "Football face paint on a smiling boy", "w": 480, "h": 640}, {"e": "camp", "s": "g-camp-12", "a": "Spider-Man face paint on a boy", "w": 480, "h": 640}, {"e": "fp", "s": "g-fp-01", "a": "Sonali at a Halloween face painting station", "w": 296, "h": 640}, {"e": "fp", "s": "g-fp-02", "a": "A boy showing his Spider-Man face and football arm paint", "w": 480, "h": 640}, {"e": "fp", "s": "g-fp-03", "a": "Detailed spider web face paint on a child", "w": 480, "h": 640}, {"e": "fp", "s": "g-fp-04", "a": "A child with yellow cat face paint", "w": 480, "h": 640}, {"e": "fp", "s": "g-fp-05", "a": "Kids crafting at a busy activity table", "w": 480, "h": 640}, {"e": "decor", "s": "g-decor-01", "a": "Guests showing fresh henna designs in a circle of hands", "w": 480, "h": 640}, {"e": "decor", "s": "g-decor-02", "a": "Two girls choosing hand-painted diyas at a festive table", "w": 480, "h": 640}, {"e": "decor", "s": "g-decor-03", "a": "Fresh flower and marigold entrance arch styled for Diwali", "w": 480, "h": 640}, {"e": "decor", "s": "g-decor-04", "a": "Sonali beside a floral Diwali display", "w": 480, "h": 640}, {"e": "decor", "s": "g-decor-05", "a": "Sonali at a Diwali celebration venue lobby", "w": 480, "h": 640}, {"e": "star", "s": "g-star-01", "a": "Sonali at a telescope by the lake at dusk", "w": 480, "h": 640}, {"e": "star", "s": "g-star-02", "a": "Telescope set up on the grass for a family stargazing evening", "w": 480, "h": 640}, {"e": "star", "s": "g-star-03", "a": "A group of girls at the stargazing night", "w": 480, "h": 640}, {"e": "star", "s": "g-star-04", "a": "Guests taking turns at the telescope after dark", "w": 640, "h": 480}];
+const gfl=document.getElementById('gfl'),gal=document.getElementById('gal'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let gc="all",shown=[],at=0;
+const draw=()=>{shown=P.filter(p=>gc==="all"||p.e===gc);
+gfl.innerHTML=[["all","All events"],...Object.entries(ev)].map(([k,v])=>`<button type="button" aria-pressed="${k===gc}" data-g="${k}">${v}</button>`).join('');
+gal.innerHTML=shown.map((p,i)=>`<button type="button" data-i="${i}" aria-label="View larger: ${p.a}"><picture><source srcset="assets/images/${p.s}-t.webp" type="image/webp"><img src="assets/images/${p.s}-t.jpg" alt="${p.a}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></picture></button>`).join('')};
+const show=i=>{at=(i+shown.length)%shown.length;const p=shown[at];lbi.src=`assets/images/${p.s}.webp`;lbi.alt=p.a;lbc.textContent=`${p.a} · ${ev[p.e]}`};
+gfl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gc=b.dataset.g;draw();gfl.querySelector(`[data-g="${gc}"]`)?.focus()});
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
+document.getElementById('lbx').onclick=()=>lb.close();
+document.getElementById('lbp').onclick=()=>show(at-1);
+document.getElementById('lbn').onclick=()=>show(at+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(at+(d<0?1:-1));x0=null});
+document.getElementById('cases').addEventListener('click',e=>{const b=e.target.closest('.see');if(!b)return;gc=b.dataset.g;draw();document.getElementById('gallery').scrollIntoView()});
+draw()})();
 </script>
 </body>
 </html>
