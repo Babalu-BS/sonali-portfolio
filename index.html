@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Beats events portfolio</title>
+<meta name="description" content="Colour Beats: Dubai events, art and celebrations studio founded by Sonali. Event planning, hosting, kids activities, face painting, henna, décor, wellness, cakes and event video.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0e10);--ink:light-dark(#111012,#f4f2f3);--soft:light-dark(#5f5b60,#a9a4aa);--line:light-dark(#e6e3e6,#2a272b);--tint:light-dark(#f4f2f1,#19171a);
+--night:#0c0b0d;--nightsoft:#a9a4aa;--acc:#e8384f;--acc2:light-dark(#c81f37,#ff5d72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.02em}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+h2{font-size:clamp(34px,5vw,64px);max-width:16ch}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.dark{background:var(--night);color:#f4f2f3;color-scheme:dark}
+.dark .soft,.dark .lead{color:var(--nightsoft)}
+.soft{color:var(--soft)}
+.lead{font-size:19px;color:var(--soft);max-width:54ch;margin:20px 0 0}
+.note{font-size:13px;color:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.more{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;flex:none}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:var(--night);color:#fff;border-bottom:1px solid #222}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,20px)}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.logo em{color:var(--acc);font-size:24px}
+nav .links{display:flex;gap:26px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:15px;color:#cfcace;padding:10px 0}
+nav .links a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;gap:0 16px}nav .links{order:3;width:100%;margin:0;gap:22px}nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;overflow:hidden;padding-top:clamp(120px,18vw,220px)}
+.stage{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(46px,8.4vw,124px);max-width:12ch}
+.hero h1 em{color:var(--acc)}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:36px}
+.hero .sub p{font-size:clamp(17px,1.6vw,20px);color:#d8d3d7;max-width:46ch;margin:0}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.play{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;margin-top:40px}
+.play span{width:52px;height:52px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center}
+@media(max-width:760px){.hero .sub{grid-template-columns:minmax(0,1fr)}.hero .row{justify-content:flex-start}}
+/* marquee */
+.seen{border-top:1px solid #222;padding:22px max(5vw,20px)}
+.seen .wrap{display:flex;gap:16px 40px;flex-wrap:wrap;align-items:center}
+.seen b{font-size:13px;color:var(--nightsoft);font-weight:500}
+.seen span{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(17px,1.8vw,22px);color:#e9e5e8}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.intro p{font-size:clamp(18px,1.7vw,22px);margin:0 0 18px;max-width:50ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+.stats div{padding:24px 20px 0 0}
+.stats b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.stats span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.stats{grid-template-columns:minmax(0,1fr)}}
+/* work */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:32px;scrollbar-width:none}
+.filters button{flex:none;font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.case{grid-column:span 2;text-decoration:none}
+.case.big{grid-column:span 3}
+.case .ph{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;margin-bottom:16px}
+.case.big .ph{aspect-ratio:16/10}
+.case .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.case .tag{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap}
+.case .tag i{font-style:normal;color:var(--acc2);font-weight:600}
+.case h3{margin:6px 0 6px}
+.case .role{font-size:14px;font-weight:600;margin-bottom:6px}
+.case p{margin:0;color:var(--soft);font-size:15px;max-width:52ch}
+.ph .lbl{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+@media(max-width:980px){.case,.case.big{grid-column:span 3}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.case,.case.big{grid-column:auto}}
+/* services */
+.svc{border-top:1px solid #2a272b}
+.svc details{border-bottom:1px solid #2a272b}
+.svc summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;cursor:pointer;min-height:44px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary h3{font-size:clamp(22px,3vw,38px);font-weight:700}
+.svc summary span{font-size:28px;color:var(--acc);transition:transform .2s}
+.svc details[open] summary span{transform:rotate(45deg)}
+.svc .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 0 28px}
+.svc .body p{margin:0;color:var(--nightsoft);font-size:17px;max-width:46ch}
+.svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{border:1px solid #3a363b;border-radius:999px;padding:5px 14px;font-size:14px;color:#e9e5e8}
+@media(max-width:700px){.svc .body{grid-template-columns:minmax(0,1fr)}}
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.cm .c{aspect-ratio:3/4;border-radius:6px;background:var(--tint);display:grid;place-items:center;color:var(--acc2);margin-bottom:14px}
+.cm .c svg{width:40%}
+.cm b{display:block;font-family:"Inter Tight",sans-serif;font-size:19px;font-weight:700;line-height:1.2}
+.cm span{font-size:14px;color:var(--soft)}
+@media(max-width:980px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.evs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.ev{padding:24px 20px 0 0}
+.ev b{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;display:block;line-height:1.15}
+.ev span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.evs{grid-template-columns:minmax(0,1fr)}}
+/* formats */
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p{border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.p.top{grid-row:span 2;background:var(--acc);border-color:var(--acc);color:#fff}
+.p.top h3{font-size:clamp(28px,3vw,40px)}
+.p .for{font-size:13px;font-weight:600;color:var(--acc2)}
+.p.top .for{color:#ffe1e5}
+.p ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.p .pr{margin-top:auto;padding-top:12px;font-size:14px;opacity:.75}
+@media(max-width:980px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.p.top{grid-row:auto;grid-column:1/-1}}
+@media(max-width:600px){.pk{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,80px)}
+.steps div{border-top:2px solid var(--ink);padding-top:16px}
+.steps b{font-family:"Inter Tight",sans-serif;font-size:24px;font-weight:800}
+.steps p{margin:6px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.me{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#2a2226,#121013);display:grid;place-items:center;position:relative;color:#6b6267}
+.me .lbl{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.about p{font-size:18px;margin:0 0 16px;max-width:58ch}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.me{max-width:420px}}
+/* season */
+.cal{display:grid;gap:8px}
+.mh,.cr{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr);gap:16px;align-items:center}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--soft);text-align:center}
+.track{position:relative;height:32px;border-bottom:1px solid var(--line)}
+.bar{position:absolute;top:9px;height:14px;border-radius:2px;background:var(--ink)}
+.bar.f{background:var(--acc)}
+.cr b{font-size:15px;font-weight:600}
+.cr small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+@media(max-width:640px){.mh,.cr{grid-template-columns:minmax(0,1fr);gap:4px}.mh>span{display:none}.cr{margin-bottom:8px}}
+/* refs */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.refs q{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.25;display:block;color:var(--soft)}
+.refs div div{margin-top:14px;font-size:14px;font-weight:600}
+@media(max-width:860px){.refs{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.cta h2{font-size:clamp(44px,8vw,120px);max-width:none}
+.cta h2 em{color:var(--acc)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,72px)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin:0;font-size:16px}
+dt{font-weight:600}dd{margin:0;color:var(--nightsoft)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--nightsoft)}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;padding:12px 0;border:0;border-bottom:1px solid #3a363b;background:transparent;min-height:48px;border-radius:0}
+select option{color:#111;background:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+fieldset{border:0;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-size:14px;color:var(--nightsoft);margin-bottom:10px}
+fieldset label{display:inline-flex;align-items:center;gap:8px;border:1px solid #3a363b;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;color:#e9e5e8}
+fieldset label:has(input:checked){background:#fff;color:#111;border-color:#fff}
+fieldset input{min-height:0;width:16px;height:16px;accent-color:var(--acc)}
+#out{white-space:pre-wrap;border:1px solid #3a363b;border-radius:6px;padding:16px;font-size:15px;display:none;color:#e9e5e8}
+footer{border-top:1px solid #222;padding:28px max(5vw,20px);font-size:14px;color:var(--nightsoft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.svc summary span{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+<a class="logo" href="#top">Colour <em>Beats</em></a>
+<div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#crew">Crew</a><a href="#formats">Formats</a><a href="#about">About</a></div>
+<a class="btn a" href="#contact">Let's talk</a>
+</div></nav>
+
+<header class="dark hero band" id="top">
+<svg class="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0b0d"/><stop offset="1" stop-color="#241017"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8384f" stop-opacity=".45"/><stop offset="1" stop-color="#e8384f" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8384f" stop-opacity=".55"/><stop offset="1" stop-color="#e8384f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sk)"/>
+<ellipse cx="1150" cy="560" rx="520" ry="240" fill="url(#glow)"/>
+<path d="M1020 0 L880 620 L1180 620 L1080 0Z" fill="url(#beam)"/>
+<path d="M1300 0 L1060 640 L1420 640 L1360 0Z" fill="url(#beamr)"/>
+<path d="M1540 0 L1300 620 L1600 620 L1600 0Z" fill="url(#beam)" opacity=".7"/>
+<!-- truss -->
+<g stroke="#3a3338" stroke-width="3" fill="none"><path d="M760 70 H1600M760 96 H1600"/>
+<path d="M760 70 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26 l26-26 l26 26"/></g>
+<g fill="#2a2428"><rect x="1036" y="96" width="34" height="30" rx="4"/><rect x="1316" y="96" width="34" height="30" rx="4"/><rect x="1546" y="96" width="34" height="30" rx="4"/></g>
+<!-- stage -->
+<path d="M820 640 H1600 V700 H820Z" fill="#1d171b"/>
+<path d="M820 640 H1600 V648 H820Z" fill="#4a2a34"/>
+<!-- screen -->
+<rect x="960" y="250" width="420" height="250" rx="4" fill="#160f13" stroke="#3a3338" stroke-width="3"/>
+<g id="mand" transform="translate(1170 375)" fill="none" stroke="#e8384f" stroke-width="1.6" opacity=".9"></g>
+<!-- host on stage -->
+<g fill="#0a090b"><circle cx="1470" cy="560" r="16"/><path d="M1446 640 Q1446 586 1470 580 Q1494 586 1494 640Z"/><path d="M1488 596 l18 -24" stroke="#0a090b" stroke-width="7"/></g>
+<!-- crowd -->
+<g fill="#060506" id="crowd"></g>
+</svg>
+<div class="wrap">
+<h1>We make moments <em>people remember.</em></h1>
+<div class="sub">
+<p>Colour Beats is a Dubai events, art and celebrations studio with its own creative crew. Corporate, family, kids and wedding events, delivered end to end, from first brief to final reel.</p>
+<div class="row"><a class="btn a" href="#contact">Start a project</a><a class="btn" href="#work">View work</a></div>
+</div>
+</div>
+</header>
+
+<div class="dark seen"><div class="wrap"><b>On the ground at</b><span>Diwali events, Global Village</span><span>Dubai winter camps</span><span>School camps</span><span>Corporate and community events</span></div></div>
+
+<section class="band"><div class="wrap">
+<div class="intro">
+<h2>One partner. <em>Every role</em> your event needs.</h2>
+<div>
+<p>A typical event needs a planner, a host, décor, entertainment, wellness, catering touches and a content team. That is seven vendors, seven briefs and seven invoices.</p>
+<p class="soft">With Colour Beats it is one brief and one accountable lead. We plan and run the whole event with our own crew of hosts, décor artists, artists, trainers and videographers, or embed into your team for any part of it.</p>
+</div>
+</div>
+<div class="stats">
+<div><b>11 services</b><span>Under one booking</span></div>
+<div><b>4 event types</b><span>Corporate, family, birthdays, weddings</span></div>
+<div><b>5 crew roles</b><span>Hosts, décor, artists, trainers, video</span></div>
+</div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Selected <em>work</em></h2><p class="lead" style="margin:0">Real projects, clear roles. Filter by sector.</p></div>
+<div class="filters" role="group" aria-label="Filter work" id="filters"></div>
+<div class="grid" id="cases"></div>
+</div></section>
+
+<section class="band dark" id="services" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>What we <em>do</em></h2><p class="lead" style="margin:0">Eleven capabilities under one roof. Book one, or the whole crew.</p></div>
+<div class="svc" id="svcs"></div>
+</div></section>
+
+<section class="band" id="crew"><div class="wrap">
+<div class="head"><h2>The <em>crew</em></h2><p class="lead" style="margin:0">A trusted freelance network that scales with your event: one point of contact, people who already work well together.</p></div>
+<div class="crew" id="crewr"></div>
+<div class="evs" id="evs"></div>
+</div></section>
+
+<section class="band" id="formats" style="background:var(--tint)"><div class="wrap">
+<div class="head"><h2>Ready-made <em>formats</em></h2><p class="lead" style="margin:0">Drop one into your plan, or mix any services. Every format includes photos and a short reel for your own marketing.</p></div>
+<div class="pk">
+<div class="p top"><div class="for">Any event, start to finish</div><h3>Full-service production</h3><ul><li>Concept, theme and budget</li><li>Vendors, décor and schedule</li><li>Hosts, activities, henna, cakes as needed</li><li>Run of show on the day</li><li>Professional photos and edited reel</li></ul><div class="pr">Quote per event</div></div>
+<div class="p"><div class="for">Weddings and ceremonies</div><h3>Wedding and ceremony</h3><ul><li>Bride and family outfit design</li><li>Mehndi night with henna artists</li><li>Décor, rangoli and stage styling</li><li>Anchor and professional video</li></ul><div class="pr">Quote per event</div></div>
+<div class="p"><div class="for">Corporate events</div><h3>Corporate experience day</h3><ul><li>Host and run of show</li><li>Wellness or fitness session</li><li>Team activities and décor</li><li>Professional video and photos</li></ul><div class="pr">Quote per event</div></div>
+<div class="p"><div class="for">Malls, festivals, activations</div><h3>Kids zone activation</h3><ul><li>Themed kids activities</li><li>Face painting and henna station</li><li>Art and craft corner</li><li>Highlight reel of the day</li></ul><div class="pr">Rates on request</div></div>
+<div class="p"><div class="for">Diwali, Eid, National Day</div><h3>Festival activation</h3><ul><li>Live rangoli or entrance piece</li><li>Festive décor setup</li><li>Henna and face painting</li><li>Sweets and chocolate favours</li></ul><div class="pr">Rates on request</div></div>
+<div class="p"><div class="for">Corporate and community</div><h3>Wellness morning</h3><ul><li>Yoga, Zumba, fitness or meditation</li><li>Healthy treats</li><li>Photos and a reel for your socials</li></ul><div class="pr">Rates on request</div></div>
+<div class="p"><div class="for">Birthdays and celebrations</div><h3>Birthday celebration</h3><ul><li>Custom theme cake</li><li>Host, games and kids activities</li><li>Invite and poster designs</li><li>Edited party video</li></ul><div class="pr">Rates on request</div></div>
+</div>
+<div class="steps">
+<div><b>Discover</b><p>We learn your goals, audience, venue, date and budget.</p></div>
+<div><b>Design</b><p>You receive a concept, crew plan, run of show and costs.</p></div>
+<div><b>Deliver</b><p>We set up early, run the show and work as one with your team.</p></div>
+<div><b>Debrief</b><p>You receive photos, an edited reel and learnings for next time.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+<div class="me"><svg viewBox="0 0 100 100" width="110" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="50" cy="36" r="16"/><path d="M18 90 Q50 50 82 90"/></svg></div>
+<div>
+<h2 style="margin-bottom:28px">Founded by <em>Sonali</em></h2>
+<p style="font-weight:600;margin-top:-12px">Founder and lead planner, Colour Beats</p>
+<p>Sonali is a Dubai-based event planner who combines end-to-end planning with a wide hands-on creative range. She leads every project personally, from concept, theme and vendors to the people on the day and the content afterwards.</p>
+<p class="soft">Her experience spans Diwali events at Global Village, winter and school camp programmes, and volunteering with an education company. She is a face painting and henna artist, rangoli and décor maker, bridal outfit designer and custom cake maker, runs a community yoga, Zumba and meditation programme, and shoots and edits event content herself.</p>
+<p class="soft">Today Colour Beats partners with event agencies, venues, brands, schools and families across Dubai, either as a full-service team or as specialists working inside your crew.</p>
+</div>
+</div></section>
+
+<section class="band" id="season" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Ready for <em>2027</em></h2><p class="lead" style="margin:0">Where we fit Dubai's busiest dates.</p></div>
+<div class="cal"><div class="mh"><span></span><div class="months" id="months"></div></div><div id="rows" class="cal"></div></div>
+<p class="note" style="margin-top:18px">Source: <a href="https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435">Dubai 2027 Retail Calendar, Gulf News, Dec 2026</a>. Camp windows are approximate school-holiday periods.</p>
+</div></section>
+
+<section class="band dark cta" id="contact"><div class="wrap">
+<h2>Got an event coming up? <em>Let's talk.</em></h2>
+<div class="cgrid">
+<div>
+<p class="lead" style="margin:0 0 32px">Tell us the date and what you need. The form writes a ready message you can copy and send us.</p>
+<dl>
+<dt>Area</dt><dd>All Dubai, other emirates on request</dd>
+</dl>
+</div>
+<form id="f">
+<div class="two">
+<label>Your company<input id="co" autocomplete="organization"></label>
+<label>Event date<input id="dt" type="date"></label>
+</div>
+<div class="two">
+<label>Event type<select id="ty"><option>Corporate event</option><option>Festival or mall activation</option><option>Kids party or camp</option><option>Birthday party</option><option>Wedding or ceremony</option><option>Family event</option><option>School event</option><option>Community event</option></select></label>
+<label>Expected guests<input id="gu" type="number" min="1" inputmode="numeric"></label>
+</div>
+<fieldset><legend>Services needed</legend>
+<label><input type="checkbox" id="s4" value="Full event planning and management">Full event planning</label>
+<label><input type="checkbox" id="s10" value="Anchoring and hosting">Anchoring and hosting</label>
+<label><input type="checkbox" id="s1" value="Kids activities">Kids activities</label>
+<label><input type="checkbox" id="s7" value="Art, craft and painting">Art and craft</label>
+<label><input type="checkbox" id="s2" value="Face painting and henna">Face painting and henna</label>
+<label><input type="checkbox" id="s3" value="Rangoli and décor">Rangoli and décor</label>
+<label><input type="checkbox" id="s5" value="Wellness and fitness">Wellness and fitness</label>
+<label><input type="checkbox" id="s11" value="Wedding outfit design">Outfit design</label>
+<label><input type="checkbox" id="s6" value="Cakes and chocolates">Cakes and chocolates</label>
+<label><input type="checkbox" id="s8" value="Professional video shoot and editing">Professional video</label>
+<label><input type="checkbox" id="s9" value="Social media and design templates">Social media and design</label>
+</fieldset>
+<label>Anything else<textarea id="ms" rows="3"></textarea></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn a" type="submit">Write my message</button><button class="btn" type="button" id="cp" style="display:none">Copy</button></div>
+<div id="out" aria-live="polite"></div>
+</form>
+</div>
+</div></section>
+<footer class="dark"><div class="wrap"><span>Colour Beats · Events, Art &amp; Celebrations · Dubai, UAE</span><span>© 2026 Colour Beats</span></div></footer>
+
+<script>
+{
+const icons={
+diya:'<path d="M18 58 Q50 86 82 58 Z"/><path d="M50 54 Q40 38 50 18 Q60 38 50 54Z"/>',
+brush:'<path d="M70 14 L86 30 L48 68 L32 52Z"/><path d="M32 52 L48 68 Q42 86 16 86 Q16 62 32 52Z"/>',
+cam:'<rect x="12" y="30" width="54" height="40" rx="6"/><path d="M66 44 L88 32 V68 L66 56Z"/><circle cx="39" cy="50" r="10"/>',
+star:'<path d="M50 14 L60 40 L88 40 L66 56 L74 84 L50 67 L26 84 L34 56 L12 40 L40 40Z"/>',
+henna:'<path d="M34 88 V52 Q34 44 40 44 V22 Q40 16 45 16 Q50 16 50 22 V40 Q56 36 62 40 Q68 36 72 42 V64 Q72 82 60 88Z"/><circle cx="52" cy="64" r="7"/>',
+rangoli:Array.from({length:8},(_, i)=>`<ellipse cx="50" cy="26" rx="8" ry="16" transform="rotate(${i*45} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="8"/>',
+lotus:'<path d="M50 78 Q30 52 50 22 Q70 52 50 78Z"/><path d="M50 78 Q16 68 14 40 Q40 46 50 78Z"/><path d="M50 78 Q84 68 86 40 Q60 46 50 78Z"/>',
+cake:'<rect x="22" y="54" width="56" height="26" rx="4"/><rect x="32" y="36" width="36" height="18" rx="4"/><path d="M50 36 V24"/><path d="M50 12 q5 6 0 9 q-5-3 0-9z"/>',
+mic:'<rect x="38" y="12" width="24" height="44" rx="12"/><path d="M28 46 Q28 70 50 70 Q72 70 72 46M50 70 V86M36 86 H64"/>',
+hands:'<path d="M20 70 Q30 40 50 50 Q70 40 80 70"/><circle cx="35" cy="34" r="9"/><circle cx="65" cy="34" r="9"/>',
+dress:'<path d="M40 12 H60 L58 30 Q72 48 82 88 H18 Q28 48 42 30Z"/><path d="M42 30 H58"/>'
+};
+const ico=(k,sw=1.6)=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[k]}</svg>`;
+const tones=[["#2a0f18","#e8384f"],["#101a1c","#4fb3a9"],["#1d1510","#e39b52"],["#17121f","#9b7fe0"],["#0f1612","#7cc28f"]];
+const frame=(k,t)=>{const[a,b]=tones[t];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${a}"/><circle cx="300" cy="80" r="160" fill="${b}" opacity=".18"/><circle cx="80" cy="260" r="120" fill="${b}" opacity=".1"/><g transform="translate(150 100) scale(1)" fill="none" stroke="${b}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${icons[k]}</g></svg>`};
+
+const cases=[
+{t:"Diwali events, Global Village",cat:"Festivals",w:"Global Village, Dubai",ro:"Face painting artist, activities team",r:"Delivered face painting for children and families as part of the Diwali activities team at Global Village, one of Dubai's busiest family destinations.",ic:"diya",big:1,tone:0},
+{t:"Winter camp programme",cat:"Kids and family",w:"14 to 31 Dec 2026",ro:"Activities lead",r:"Planning and running a daily programme of games, crafts and creative sessions for children across the full winter break.",ic:"star",big:1,tone:1},
+{t:"Colour Beats crew",cat:"Corporate",w:"Corporate, family, birthdays, weddings",ro:"Founder and lead planner",r:"A freelance crew of hosts, décor artists, artists, trainers and videographers, built and led by Sonali and deployed as one team across corporate, family, birthday and wedding events.",ic:"hands",tone:3},
+{t:"Hosting and MC",cat:"Corporate",w:"Corporate and family events",ro:"Host and run-of-show",r:"Hosting live programmes, keeping schedules on time and audiences engaged from welcome to finale.",ic:"mic",tone:0},
+{t:"Bridal styling and mehndi",cat:"Weddings and celebrations",w:"Weddings and ceremonies",ro:"Outfit designer and henna artist",r:"Designing outfits for brides and families, and delivering henna, décor and video for mehndi nights and ceremonies.",ic:"dress",tone:2},
+{t:"Face painting and henna art",cat:"Kids and family",w:"Freelance · ongoing",ro:"Lead artist",r:"Booked for birthdays, festivals, mehndi nights and family events, with designs for every age delivered at speed.",ic:"henna",tone:2},
+{t:"Creative workshops",cat:"Kids and family",w:"Camps, schools and events",ro:"Workshop lead",r:"Art, craft and painting workshops where every child leaves with something they made: themed crafts, canvas and poster painting, festive make-and-take.",ic:"brush",tone:1},
+{t:"Rangoli and cultural décor",cat:"Festivals",w:"Festivals and private celebrations",ro:"Décor artist",r:"Hand-made rangoli and festive installations, from entrance pieces to full décor setups.",ic:"rangoli",tone:0},
+{t:"School camp programmes",cat:"Kids and family",w:"School holidays",ro:"Activities facilitator",r:"Holiday programmes built around art, games and themed days that keep mixed-age groups engaged.",ic:"hands",tone:4},
+{t:"Community wellness programme",cat:"Wellness",w:"Ongoing · residential community",ro:"Founder and instructor",r:"Created and run a recurring yoga, Zumba and meditation programme for residents, handling organisation, promotion and delivery.",ic:"lotus",tone:4},
+{t:"Bespoke cakes and gifting",cat:"Weddings and celebrations",w:"Own home bakery",ro:"Founder and baker",r:"Custom celebration cakes and handmade chocolates designed around each client's theme, from birthdays to festive gift boxes.",ic:"cake",tone:2},
+{t:"Content production",cat:"Content",w:"Freelance · ongoing",ro:"Videographer, editor, social media",r:"Professional event shoots, edited highlight reels, social media management, and invite and poster templates.",ic:"cam",tone:3},
+{t:"Education events, volunteer",cat:"Kids and family",w:"Volunteer",ro:"Event volunteer",r:"Supporting an education company's events and learning activities for children.",ic:"hands",tone:1}
+];
+const cats=["All","Corporate","Kids and family","Festivals","Weddings and celebrations","Wellness","Content"];
+const fl=document.getElementById('filters'),cg=document.getElementById('cases');
+let cur="All";
+const draw=()=>{const list=cases.filter(c=>cur==="All"||c.cat===cur);cg.innerHTML=list.map((x,i)=>`<article class="case${cur==="All"&&x.big?' big':''}"><div class="ph">${frame(x.ic,x.tone)}</div><div class="tag"><i>${x.cat}</i><span>${x.w}</span></div><h3>${x.t}</h3><div class="role">Role: ${x.ro}</div><p>${x.r}</p></article>`).join('');
+fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw();fl.querySelector(`[data-c="${cur}"]`)?.focus()});
+draw();
+
+const svcs=[
+{t:"Event planning and production",p:"End-to-end planning and on-the-day management, or on-ground support for your team.",l:["Concept, theme and budget","Vendor management","Scheduling and run of show","Setup and guest flow"]},
+{t:"Hosting and MC",p:"Confident hosts who keep the programme moving and the audience involved.",l:["Corporate events and launches","Kids shows and games","Weddings and family functions"]},
+{t:"Kids entertainment",p:"Themed activities and play zones that keep children engaged and parents relaxed.",l:["Mall and festival activations","Camps and schools","Birthday parties"]},
+{t:"Face painting and henna art",p:"Fast, bright face painting for kids and elegant henna for all ages.",l:["Activation stations","Mehndi nights and Eid","Brand-themed designs"]},
+{t:"Creative workshops",p:"Art, craft and painting sessions where every guest makes something to take home.",l:["Craft corners","Painting sessions","Festive make-and-take"]},
+{t:"Décor and cultural installations",p:"Statement décor and rangoli for stages, entrances and cultural celebrations.",l:["Entrance installations","Stage and stall styling","Live rangoli"]},
+{t:"Wellness and fitness experiences",p:"Yoga, Zumba, fitness and guided meditation for teams and communities.",l:["Corporate wellness days","Community programmes","Dubai Fitness Challenge"]},
+{t:"Bridal and occasion styling",p:"Custom outfit design for brides, grooms and families, matched to the ceremony theme.",l:["Bridal and family outfits","Mehndi and sangeet looks","Theme styling"]},
+{t:"Content production",p:"Professional shoots and edited reels that extend your event's life online.",l:["Event filming","Highlight reels","Post-production"]},
+{t:"Social media and design",p:"Pre- and post-event content, templates and posting that build buzz.",l:["Social media management","Invite and poster templates","Branded post designs"]},
+{t:"Bespoke cakes and gifting",p:"Custom cakes and handmade chocolates for celebrations, favours and corporate gifting.",l:["Theme cakes","Chocolate favours","Festive gift boxes"]}
+];
+document.getElementById('svcs').innerHTML=svcs.map((s,i)=>`<details${i===0?' open':''}><summary><h3>${s.t}</h3><span aria-hidden="true">+</span></summary><div class="body"><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+
+const crew=[
+{t:"Anchors and hosts",d:"Corporate, kids and family shows",ic:"mic"},
+{t:"Décor artists",d:"Stage, entrance and theme décor",ic:"rangoli"},
+{t:"Artists",d:"Face painting, henna, art and craft",ic:"brush"},
+{t:"Wellness and fitness trainers",d:"Yoga, Zumba, fitness, meditation",ic:"lotus"},
+{t:"Videographers",d:"Professional shoots and editing",ic:"cam"}
+];
+document.getElementById('crewr').innerHTML=crew.map(x=>`<div class="cm"><div class="c">${ico(x.ic)}</div><b>${x.t}</b><span>${x.d}</span></div>`).join('');
+const evs=[
+{t:"Corporate events",d:"Launches, team days, wellness programmes"},
+{t:"Kids and family events",d:"Malls, festivals, camps, schools"},
+{t:"Birthday parties",d:"Themes, cakes, games, hosts"},
+{t:"Weddings and ceremonies",d:"Outfits, mehndi, décor, hosting, video"}
+];
+document.getElementById('evs').innerHTML=evs.map(x=>`<div class="ev"><b>${x.t}</b><span>${x.d}</span></div>`).join('');
+
+const doy=(m,d)=>(Date.UTC(2027,m-1,d)-Date.UTC(2027,0,1))/864e5;
+const pct=(m,d)=>doy(m,d)/365*100;
+const rows=[
+{n:"Dubai Shopping Festival",s:"Kids zones, crafts, face painting",a:[1,1],b:[1,17]},
+{n:"Ramadan and Eid",s:"Henna, décor, gift boxes, family events",a:[2,8],b:[3,14]},
+{n:"Eid Al Adha",s:"Henna, family events, sweets",a:[5,13],b:[5,23]},
+{n:"Summer camps",s:"Kids activities, art and craft",a:[7,1],b:[8,29]},
+{n:"Diwali",s:"Rangoli, henna, face painting, décor",k:"f",a:[10,21],b:[10,31]},
+{n:"Dubai Fitness Challenge",s:"Wellness and fitness",a:[10,30],b:[11,28]},
+{n:"Eid Al Etihad",s:"Kids zones, décor, hosting",a:[11,29],b:[12,3]},
+{n:"Winter camps",s:"Kids activities, art and craft",a:[12,14],b:[12,31]}
+];
+const fmt=(m,d)=>new Date(2027,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+document.getElementById('months').innerHTML=['J','F','M','A','M','J','J','A','S','O','N','D'].map(m=>`<span>${m}</span>`).join('');
+document.getElementById('rows').innerHTML=rows.map(r=>{const l=pct(...r.a),w=Math.max(pct(...r.b)-l+0.3,2.5);return `<div class="cr"><b>${r.n}<small>${fmt(...r.a)} to ${fmt(...r.b)} · ${r.s}</small></b><div class="track"><div class="bar ${r.k||''}" style="left:${Math.min(l,97.5)}%;width:${w}%"></div></div></div>`}).join('');
+
+// hero mandala on screen + crowd
+let m='<circle r="14"/>';
+[[18,8,30,10],[52,16,36,10]].forEach(([r,n,len,wid])=>{for(let i=0;i<n;i++)m+=`<path d="M0 ${-r} Q${wid} ${-r-len/2} 0 ${-r-len} Q${-wid} ${-r-len/2} 0 ${-r}Z" transform="rotate(${i*360/n})"/>`});
+m+='<circle r="96" stroke-dasharray="2 6"/>';
+document.getElementById('mand').innerHTML=m;
+let c='';
+for(let i=0;i<34;i++){const x=i*50+((i*37)%23),h=40+((i*53)%30),y=900-h-40;c+=`<circle cx="${x}" cy="${y-8}" r="${15+(i%3)}"/><path d="M${x-30} 900 Q${x-30} ${y+14} ${x} ${y+12} Q${x+30} ${y+14} ${x+30} 900Z"/>`;if(i%7===3)c+=`<path d="M${x+14} ${y+10} L${x+30} ${y-60}" stroke="#060506" stroke-width="9" stroke-linecap="round"/><circle cx="${x+31}" cy="${y-64}" r="7"/>`}
+document.getElementById('crowd').innerHTML=c;
+
+const f=document.getElementById('f'),out=document.getElementById('out'),cp=document.getElementById('cp');
+f.addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const sv=[...f.querySelectorAll('fieldset input:checked')].map(x=>x.value);
+const dt=v('dt');let ds='';if(dt){const[y,mo,dd]=dt.split('-').map(Number);ds=new Date(y,mo-1,dd).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+const t=`Hi Colour Beats team,\n\n${v('co')?`This is ${v('co')}. `:''}We are planning a ${v('ty').toLowerCase()}${ds?` on ${ds}`:''}${v('gu')?` for about ${v('gu')} guests`:''}.\n${sv.length?`We would like: ${sv.join(', ')}.\n`:''}${v('ms')?`\n${v('ms')}\n`:''}\nAre you available? Please share your rates.`;
+out.textContent=t;out.style.display='block';cp.style.display='inline-flex';cp.textContent='Copy'});
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy the text'}});
+}
+</script>
+</body>
+</html>
