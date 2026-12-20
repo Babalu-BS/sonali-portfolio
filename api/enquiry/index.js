@@ -61,7 +61,7 @@ module.exports = async function (context, req) {
   } catch (e) {
     context.log.error(e.message);
     // ref: short, non-sensitive failure code (e.g. "token 401", "sendMail 404") to help diagnose
-    const ref = String(e.message).match(/^(token|sendMail) \d{3}/)?.[0] || 'error';
+    const ref = String(e.message).match(/^(token \d{3} AADSTS\d*|sendMail \d{3})/)?.[0] || 'error';
     reply(502, { ok: false, ref, error: 'Sorry, sending failed. Please email events@colourbeats.world.' });
   }
 };
