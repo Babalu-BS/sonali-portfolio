@@ -142,6 +142,17 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .me img{object-fit:contain;border-radius:6px}
 .me .lbl{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
 .about p{font-size:18px;margin:0 0 16px;max-width:58ch}
+.out{margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.out h3{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,2.4vw,28px);margin:0 0 8px}
+.out>p{margin:0 0 24px;max-width:64ch}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;max-width:880px}
+.og figure{margin:0}
+.og img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%;border-radius:6px;display:block;background:var(--tint)}
+.og figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:620px){.og{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.og figure{flex:0 0 72%;scroll-snap-align:start}}
+.clip{margin:40px 0 0;max-width:760px}
+.clip video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;display:block;background:#111}
+.clip figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.me{max-width:420px}}
 /* season */
 .cal{display:grid;gap:8px}
@@ -268,6 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="head"><h2>Hands-on <em>workshops</em></h2><p class="lead" style="margin:0">Creative and wellness sessions for schools, camps, malls, corporate teams and communities. Every guest makes, moves or takes something home.</p></div>
 <div class="crew" id="wsr"></div>
 <div class="ws-cta"><a class="btn a" href="#contact" data-type="Workshop">Book a workshop</a><span class="soft">Run at your venue, for kids, families or teams.</span></div>
+<figure class="clip"><video controls muted playsinline preload="none" poster="assets/images/painting-line-work-poster.jpg" aria-label="Close-up of freehand white line painting on blue canvas"><source src="assets/video/painting-line-work.mp4" type="video/mp4"></video><figcaption>Painting in progress: freehand line work on canvas.</figcaption></figure>
 </div></section>
 
 <section class="band" id="formats" style="background:var(--tint)"><div class="wrap">
@@ -297,6 +309,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <p>Sonali is a Dubai-based event planner who combines end-to-end planning with a wide hands-on creative range. She leads every project personally, from concept, theme and vendors to the people on the day and the content afterwards.</p>
 <p class="soft">Her experience spans Diwali events at Global Village, winter and school camp programmes, and volunteering with an education company. She is a face painting and henna artist, rangoli and décor maker, bridal outfit designer and custom cake maker, runs a community yoga, Zumba and meditation programme, and shoots and edits event content herself.</p>
 <p class="soft">Today Colour Beats partners with event agencies, venues, brands, schools and families across Dubai, either as a full-service team or as specialists working inside your crew.</p>
+</div>
+</div>
+<div class="wrap"><div class="out" id="out-about">
+<h3>Out and <em>about</em></h3>
+<p class="soft">Doers Summit, Dubai Silicon Oasis. Sonali attended as a visitor, exploring the startup and events scene and catching up in investor meetings.</p>
+<div class="og">
+<figure><picture><source srcset="assets/images/doers-summit-entrance.webp" type="image/webp"><img src="assets/images/doers-summit-entrance.jpg" alt="Sonali at the Doers Summit entrance arch, Dubai Silicon Oasis" loading="lazy" decoding="async" width="900" height="1200"></picture><figcaption>At the summit entrance</figcaption></figure>
+<figure><picture><source srcset="assets/images/doers-summit-stage.webp" type="image/webp"><img src="assets/images/doers-summit-stage.jpg" alt="Sonali beside the Doers Summit venue map and Blackout Stage signage" loading="lazy" decoding="async" width="900" height="1200"></picture><figcaption>By the Blackout Stage</figcaption></figure>
+<figure><picture><source srcset="assets/images/doers-summit-digital-park.webp" type="image/webp"><img src="assets/images/doers-summit-digital-park.jpg" alt="Sonali at the Dubai Digital Park water wall during Doers Summit" loading="lazy" decoding="async" width="900" height="1200"></picture><figcaption>Dubai Digital Park</figcaption></figure>
+</div>
 </div>
 </div></section>
 
