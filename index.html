@@ -153,6 +153,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 @media(max-width:620px){.og{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.og figure{flex:0 0 72%;scroll-snap-align:start}}
 .clip{margin:40px 0 0;max-width:760px}
 .clip video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;display:block;background:#111}
+.clip.reel{max-width:none;margin:0}
 .clip.tall{max-width:300px}
 .clip.tall video{aspect-ratio:9/16}
 .clip figcaption{font-size:14px;color:var(--soft);margin-top:8px}
@@ -254,7 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <h1>We make moments <em>people remember.</em></h1>
 <div class="sub">
 <p>Colour Beats is a Dubai events and workshops studio with its own creative crew. Corporate, family, kids and wedding events, plus hands-on workshops, delivered end to end.</p>
-<div class="row"><a class="btn a" href="#contact">Start a project</a><a class="btn" href="#work">View work</a></div>
+<div class="row"><a class="btn a" href="#contact">Start a project</a><a class="btn" href="#work">View work</a><a class="btn" href="#showreel">Watch showreel</a></div>
 </div>
 </div>
 </header>
@@ -274,6 +275,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div><b>4 event types</b><span>Corporate, family, birthdays, weddings</span></div>
 <div><b>5 crew roles</b><span>Hosts, décor, artists, trainers, video</span></div>
 </div>
+</div></section>
+
+<section class="band" id="showreel" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Our <em>showreel</em></h2><p class="lead" style="margin:0">A minute with Colour Beats: festivals, workshops, face painting and the crew at work.</p></div>
+<figure class="clip reel"><video controls playsinline preload="none" poster="assets/images/showreel-poster.jpg" aria-label="Colour Beats brand showreel"><source src="assets/video/showreel.mp4" type="video/mp4"></video></figure>
 </div></section>
 
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
