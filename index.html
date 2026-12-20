@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colour Beats events portfolio</title>
-<meta name="description" content="Colour Beats: Dubai events, art and celebrations studio founded by Sonali. Event planning, hosting, kids activities, face painting, henna, décor, wellness, cakes and event video.">
+<title>Colour Beats | Events &amp; Workshops, Dubai</title>
+<meta name="description" content="Colour Beats: Dubai events and workshops studio founded by Sonali. Event planning, hosting, kids activities, face painting, henna, décor, wellness, cakes and event video.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0c0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,8 @@ nav{position:sticky;top:0;z-index:9;background:var(--night);color:#fff;border-bo
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,20px)}
 .logo{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
 .logo em{color:var(--acc);font-size:24px}
+.logo small{display:block;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--nightsoft);margin-top:3px}
+.ws-cta{margin-top:clamp(32px,4vw,48px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 nav .links{display:flex;gap:26px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .links a{flex:none;text-decoration:none;font-size:15px;color:#cfcace;padding:10px 0}
 nav .links a:hover{color:#fff}
@@ -184,8 +186,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <body>
 
 <nav aria-label="Main"><div class="wrap">
-<a class="logo" href="#top">Colour <em>Beats</em></a>
-<div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#crew">Crew</a><a href="#formats">Formats</a><a href="#about">About</a></div>
+<a class="logo" href="#top">Colour <em>Beats</em><small>Events &amp; Workshops</small></a>
+<div class="links"><a href="#work">Events</a><a href="#workshops">Workshops</a><a href="#services">Services</a><a href="#crew">Crew</a><a href="#formats">Formats</a><a href="#about">About</a></div>
 <a class="btn a" href="#contact">Let's talk</a>
 </div></nav>
 
@@ -260,6 +262,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="evs" id="evs"></div>
 </div></section>
 
+<section class="band" id="workshops" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Hands-on <em>workshops</em></h2><p class="lead" style="margin:0">Creative and wellness sessions for schools, camps, malls, corporate teams and communities. Every guest makes, moves or takes something home.</p></div>
+<div class="crew" id="wsr"></div>
+<div class="ws-cta"><a class="btn a" href="#contact" data-type="Workshop">Book a workshop</a><span class="soft">Run at your venue, for kids, families or teams.</span></div>
+</div></section>
+
 <section class="band" id="formats" style="background:var(--tint)"><div class="wrap">
 <div class="head"><h2>Ready-made <em>formats</em></h2><p class="lead" style="margin:0">Drop one into your plan, or mix any services. Every format includes photos and a short reel for your own marketing.</p></div>
 <div class="pk">
@@ -326,7 +334,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <label>Event date<input id="dt" type="date"></label>
 </div>
 <div class="two ev-only">
-<label>Event type<select id="ty"><option>Corporate event</option><option>Festival or mall activation</option><option>Kids party or camp</option><option>Birthday party</option><option>Wedding or ceremony</option><option>Family event</option><option>School event</option><option>Community event</option></select></label>
+<label>Event type<select id="ty"><option>Corporate event</option><option>Workshop</option><option>Festival or mall activation</option><option>Kids party or camp</option><option>Birthday party</option><option>Wedding or ceremony</option><option>Family event</option><option>School event</option><option>Community event</option></select></label>
 <label>Expected guests<input id="gu" type="number" min="1" inputmode="numeric"></label>
 </div>
 <fieldset id="svf"><legend class="sv-l">Services needed</legend>
@@ -348,7 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </form>
 </div>
 </div></section>
-<footer class="dark"><div class="wrap"><span>Colour Beats · Events, Art &amp; Celebrations · Dubai, UAE</span><span>© 2026 Colour Beats</span></div></footer>
+<footer class="dark"><div class="wrap"><span>Colour Beats · Events &amp; Workshops · Dubai, UAE</span><span>© 2026 Colour Beats</span></div></footer>
 
 <script>
 {
@@ -415,6 +423,15 @@ const crew=[
 {t:"Videographers",d:"Professional shoots and editing",ic:"cam"}
 ];
 document.getElementById('crewr').innerHTML=crew.map(x=>`<div class="cm"><div class="c">${ico(x.ic)}</div><b>${x.t}</b><span>${x.d}</span></div>`).join('');
+const ws=[
+{t:"Art and craft",d:"Themed crafts and make-and-take pieces",ic:"brush"},
+{t:"Painting",d:"Canvas, poster and festive painting",ic:"star"},
+{t:"Rangoli",d:"Colours, patterns and cultural stories",ic:"rangoli"},
+{t:"Face painting and henna",d:"Learn simple designs, or a live station",ic:"henna"},
+{t:"Yoga, Zumba and meditation",d:"Wellness sessions for kids, teams, communities",ic:"lotus"}
+];
+document.getElementById('wsr').innerHTML=ws.map(x=>`<div class="cm"><div class="c">${ico(x.ic)}</div><b>${x.t}</b><span>${x.d}</span></div>`).join('');
+document.querySelector('[data-type="Workshop"]').addEventListener('click',()=>{const t=document.getElementById('ty');if(t)t.value='Workshop'});
 const evs=[
 {t:"Corporate events",d:"Launches, team days, wellness programmes"},
 {t:"Kids and family events",d:"Malls, festivals, camps, schools"},

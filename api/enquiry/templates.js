@@ -1,7 +1,7 @@
 // Email templates for website enquiries. Edit wording here.
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wrap = inner => `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#111012;max-width:600px">${inner}
-<p style="margin-top:28px;color:#5f5b60;font-size:13px;border-top:1px solid #e6e3e6;padding-top:14px"><b style="color:#111012">Colour <span style="color:#e8384f;font-style:italic">Beats</span></b> · Events, Art &amp; Celebrations · Dubai, UAE<br><a href="https://www.colourbeats.world" style="color:#e8384f">www.colourbeats.world</a> · events@colourbeats.world</p></div>`;
+<p style="margin-top:28px;color:#5f5b60;font-size:13px;border-top:1px solid #e6e3e6;padding-top:14px"><b style="color:#111012">Colour <span style="color:#e8384f;font-style:italic">Beats</span></b> · Events &amp; Workshops · Dubai, UAE<br><a href="https://www.colourbeats.world" style="color:#e8384f">www.colourbeats.world</a> · events@colourbeats.world</p></div>`;
 
 function teamEmail(d) {
   const rows = [['Type', d.kind], ['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Company', d.company], ['Event type', d.type], ['Event date', d.date], ['Guests', d.guests], ['Services', d.services], ['Message', d.message]]
