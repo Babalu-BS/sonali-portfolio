@@ -15,7 +15,7 @@ async function graphToken() {
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: id, client_secret: secret, grant_type: 'client_credentials', scope: 'https://graph.microsoft.com/.default' })
   });
-  if (!r.ok) throw new Error(`token ${r.status}`);
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`token ${r.status} AADSTS${(j.error_codes || [])[0] || ''}`); }
   return (await r.json()).access_token;
 }
 
